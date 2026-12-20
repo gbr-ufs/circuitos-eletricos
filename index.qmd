@@ -1,0 +1,291 @@
+---
+title: Atividade Avaliativa - Circuitos Elétricos I
+---
+
+```{python}
+#| include: false
+
+import control as ct
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+
+ct.config.defaults["freqplot.freq_label"] = "Frequência [{units}]"
+```
+
+## Filtro passa-baixa
+
+```{python}
+#| echo: true
+#| label: fig-low-pass-filter
+#| fig-cap: Diagrama de Bode do filtro passa-baixa
+
+H_1 = ct.TransferFunction([1000], [1, 1000])
+
+ct.bode_plot(
+    H_1,
+    dB=True,
+    Hz=True,
+    initial_phase=0,
+    magnitude_label="Magnitude [dB]",
+    omega_num=1000,
+    phase_label="Fase [graus]",
+    title="Diagrama de Bode de $H_1(s)$",
+)
+
+plt.show()
+```
+
+```{python}
+#| echo: true
+#| label: fig-low-pass-filter-poles-zeros
+#| fig-cap: Polos e Zeros do filtro passa-baixa
+
+pz = ct.pole_zero_plot(H_1, title="Mapa de Polos e Zeros de $H_1(s)$")
+
+ax = pz.axes[0, 0]
+ax.set_xlabel("Real")
+ax.set_ylabel("Imaginário")
+
+for line in pz.lines[0, 0]:
+    line.set(color="tab:red", markeredgecolor="tab:red", markerfacecolor="tab:red")
+
+for line in pz.lines[0, 1]:
+    line.set(color="tab:blue", markeredgecolor="tab:blue", markerfacecolor="none")
+
+ax.legend(
+    handles=[
+        Line2D([], [], color="tab:red", label="Polos", linestyle="", marker="x"),
+        Line2D(
+            [],
+            [],
+            label="Zeros",
+            linestyle="",
+            marker="o",
+            markeredgecolor="tab:blue",
+            markerfacecolor="none",
+        ),
+    ]
+)
+
+plt.show()
+```
+
+Num filtro passa-baixa, frequências *abaixo* da *frequência de corte* são pouco atenuadas, enquanto aquelas que passam do limite são fortemente atenuadas.
+
+A resposta em frequência desses tipos de filtros apresenta, graficamente, amplitude constante para frequências baixas e uma queda acentuada para frequências altas.
+
+Em relação aos polos e zeros, o filtro passa-baixa possui um polo no ponto -1000 e nenhum zero.
+
+## Filtro passa-alta
+
+```{python}
+#| echo: true
+#| label: fig-high-pass-filter
+#| fig-cap: Diagrama de Bode do filtro passa-alta
+
+H_2 = ct.TransferFunction([1, 0], [1, 1000])
+
+ct.bode_plot(
+    H_2,
+    dB=True,
+    Hz=True,
+    initial_phase=0,
+    magnitude_label="Magnitude [dB]",
+    omega_num=1000,
+    phase_label="Fase [graus]",
+    title="Diagrama de Bode de $H_2(s)$",
+)
+
+plt.show()
+```
+
+```{python}
+#| echo: true
+#| label: fig-high-pass-filter-poles-zeros
+#| fig-cap: Polos e Zeros do filtro passa-alta
+
+pz = ct.pole_zero_plot(H_2, title="Mapa de Polos e Zeros de $H_2(s)$")
+
+ax = pz.axes[0, 0]
+ax.set_xlabel("Real")
+ax.set_ylabel("Imaginário")
+
+for line in pz.lines[0, 0]:
+    line.set(color="tab:red", markeredgecolor="tab:red", markerfacecolor="tab:red")
+
+for line in pz.lines[0, 1]:
+    line.set(color="tab:blue", markeredgecolor="tab:blue", markerfacecolor="none")
+
+ax.legend(
+    handles=[
+        Line2D([], [], color="tab:red", label="Polos", linestyle="", marker="x"),
+        Line2D(
+            [],
+            [],
+            label="Zeros",
+            linestyle="",
+            marker="o",
+            markeredgecolor="tab:blue",
+            markerfacecolor="none",
+        ),
+    ]
+)
+
+plt.show()
+```
+
+Num filtro passa-alta, frequências *abaixo* da *frequência de corte* são fortemente atenuadas, enquanto aquelas que passam do limite são pouco atenuadas.
+
+A resposta em frequência desses tipos de filtros apresenta, graficamente, amplitude constante para frequências altas e uma queda acentuada para frequências baixas.
+
+Como no filtro passa-baixa, o filtro passa-alta possui um polo no ponto -1000. Todavia, possui um zero na origem.
+
+## Filtro passa-faixa
+
+```{python}
+#| echo: true
+#| label: fig-band-pass-filter
+#| fig-cap: Diagrama de Bode do filtro passa-faixa
+
+H_3 = ct.TransferFunction([1000, 0], [1, 1000, 1000000])
+
+ct.bode_plot(
+    H_3,
+    dB=True,
+    Hz=True,
+    initial_phase=0,
+    magnitude_label="Magnitude [dB]",
+    omega_num=1000,
+    phase_label="Fase [graus]",
+    title="Diagrama de Bode de $H_3(s)$",
+)
+
+plt.show()
+```
+
+```{python}
+#| echo: true
+#| label: fig-band-pass-filter-poles-zeros
+#| fig-cap: Polos e Zeros do filtro passa-faixa
+
+pz = ct.pole_zero_plot(H_3, title="Mapa de Polos e Zeros de $H_3(s)$")
+
+ax = pz.axes[0, 0]
+ax.set_xlabel("Real")
+ax.set_ylabel("Imaginário")
+
+for line in pz.lines[0, 0]:
+    line.set(color="tab:red", markeredgecolor="tab:red", markerfacecolor="tab:red")
+
+for line in pz.lines[0, 1]:
+    line.set(color="tab:blue", markeredgecolor="tab:blue", markerfacecolor="none")
+
+ax.legend(
+    handles=[
+        Line2D([], [], color="tab:red", label="Polos", linestyle="", marker="x"),
+        Line2D(
+            [],
+            [],
+            label="Zeros",
+            linestyle="",
+            marker="o",
+            markeredgecolor="tab:blue",
+            markerfacecolor="none",
+        ),
+    ]
+)
+
+plt.show()
+```
+
+Num filtro passa-faixa, frequências *abaixo* da *frequência de corte inferior* e *acima* da *frequência de corte superior* são fortemente atenuadas, enquanto aquelas que estão entre os limites são pouco atenuadas.
+
+A resposta em frequência desses tipos de filtros apresenta, graficamente, ganho máximo em torno da *frequência central* e uma queda acentuada para frequências baixas e altas.
+
+Por sua vez, o filtro passa-faixa possui dois polos complexos conjugados, $-500 \pm j\,866{,}03$, além de um zero na origem.
+
+## Análise dos resultados
+
+### Comportamento em relação às frequências de entrada
+
+#### Filtro passa-baixa
+
+O filtro passa-baixa $H_1(s)$ deixa passar sinais de baixa frequência praticamente sem atenuação (ganho próximo de $0\text{ dB}$ e fase próxima de $0^\circ$). Ao atingir a frequência de corte ($159{,}15\text{ Hz}$), a magnitude cai para cerca de $-3\text{ dB}$ e a fase passa por $-45^\circ$. Acima desse ponto, o sinal passa a ser atenuado à taxa de $-20\text{ dB/década}$, enquanto a fase tende a $-90^\circ$.
+
+#### Filtro passa-alta
+
+O filtro passa-alta $H_2(s)$ apresenta o comportamento complementar: atenua fortemente as baixas frequências (com inclinação de $+20\text{ dB/década}$ na subida e fase próxima de $+90^\circ$). Na frequência de corte ($159{,}15\text{ Hz}$), a magnitude atinge $-3\text{ dB}$ e a fase é de $+45^\circ$. Para frequências maiores, o ganho estabiliza em $0\text{ dB}$ e a fase tende a $0^\circ$.
+
+#### Filtro passa-faixa
+
+O filtro passa-faixa $H_3(s)$ atenua tanto as baixas frequências (rampa de $+20\text{ dB/década}$, com fase próxima de $+90^\circ$) quanto as altas frequências (queda de $-20\text{ dB/década}$, com fase tendendo a $-90^\circ$). A magnitude atinge um pico de $0\text{ dB}$ na frequência central de $159{,}15\text{ Hz}$, ponto em que a fase cruza $0^\circ$, mantendo ganho acima de $-3\text{ dB}$ na banda de passagem entre aproximadamente $98{,}36\text{ Hz}$ e $257{,}52\text{ Hz}$.
+
+### Frequência de Corte
+
+A frequência angular de corte $\omega_c$ corresponde ao ponto em que o ganho cai $3\text{ dB}$ em relação à banda passante ($|H(j\omega_c)| = 1/\sqrt{2}$), convertida para hertz por
+
+$$
+f_c = \frac{\omega_c}{2\pi}
+$$
+
+#### Filtro passa-baixa
+
+Em $H_1(s) = \frac{1000}{s + 1000}$, o polo define $\omega_c = 1000\text{ rad/s}$, resultando em
+
+$$
+f_c = \frac{1000}{2\pi} \approx 159{,}15\text{ Hz}
+$$
+
+Sinais abaixo desse valor passam com baixa atenuação, enquanto frequências acima são progressivamente atenuadas.
+
+#### Filtro passa-alta
+
+Em $H_2(s) = \frac{s}{s + 1000}$, o denominador é o mesmo de $H_1(s)$, logo $\omega_c = 1000\text{ rad/s}$ e a frequência de corte também é $f_c \approx 159{,}15\text{ Hz}$. Neste caso, sinais acima desse valor passam com pouca atenuação, enquanto frequências inferiores são atenuadas.
+
+### Frequência Central
+
+#### Filtro passa-faixa
+
+Comparando $H_3(s) = \frac{1000s}{s^2 + 1000s + 10^6}$ com a forma padrão de um passa-faixa de segunda ordem $\frac{Bs}{s^2 + Bs + \omega_0^2}$, identifica-se $\omega_0^2 = 10^6$, logo $\omega_0 = 1000\text{ rad/s}$ (com largura de banda $B = 1000\text{ rad/s}$ e fator de qualidade $Q = \omega_0/B = 1$). Assim, a frequência central é
+
+$$
+f_0 = \frac{\omega_0}{2\pi} = \frac{1000}{2\pi} \approx 159{,}15\text{ Hz}
+$$
+
+Em torno desse valor o filtro apresenta ganho máximo ($0\text{ dB}$), atenuando sinais cujas frequências se afastam de $f_0$ para baixo ou para cima.
+
+### Relação entre localização dos polos e zeros e o comportamento do filtro
+
+A posição dos polos e zeros no plano $s$ determina diretamente o formato das curvas de magnitude e fase no diagrama de Bode.
+
+Nos filtros $H_2(s)$ e $H_3(s)$, o **zero na origem** ($s = 0$) faz com que o ganho em corrente contínua ($\omega = 0$) seja nulo ($-\infty\text{ dB}$), o que explica a atenuação nas baixas frequências com inclinação de $+20\text{ dB/década}$ e fase inicial de $+90^\circ$. Como $H_1(s)$ não possui zero finito, seu ganho parte de $0\text{ dB}$ e sua fase parte de $0^\circ$.
+
+O **polo real em $s = -1000\text{ rad/s}$**, presente em $H_1(s)$ e $H_2(s)$, estabelece a frequência de corte $\omega_c = |-1000| = 1000\text{ rad/s}$ ($159{,}15\text{ Hz}$). Acima dessa frequência, o polo introduz uma contribuição de $-20\text{ dB/década}$ e um atraso de fase de $-90^\circ$: em $H_1(s)$ isso provoca a queda da magnitude nas altas frequências. Em $H_2(s)$, esse decréscimo cancela a rampa de $+20\text{ dB/década}$ do zero na origem, estabilizando o ganho em $0\text{ dB}$ e levando a fase de volta a $0^\circ$.
+
+Já em $H_3(s)$, o **par de polos complexos conjugados em $s = -500 \pm j\,866{,}03\text{ rad/s}$** tem módulo $|s| = \sqrt{(-500)^2 + 866{,}03^2} = 1000\text{ rad/s}$, fixando a frequência central $f_0 \approx 159{,}15\text{ Hz}$. Acima de $\omega_0$, os dois polos contribuem com $-40\text{ dB/década}$ e $-180^\circ$ de fase. Somados ao zero na origem ($+20\text{ dB/década}$ e $+90^\circ$), produzem a queda final de $-20\text{ dB/década}$ e a fase tendendo a $-90^\circ$. Por fim, todos os polos dos três filtros estão no semiplano esquerdo ($\text{Re}(s) < 0$), o que garante que os sistemas são estáveis, e quanto menor a parte real em relação à imaginária (polos mais próximos do eixo $j\omega$), mais estreita e seletiva se torna a resposta em torno de $\omega_0$.
+
+### Aplicações
+
+#### Filtro passa-baixa
+
+O filtro passa-baixa é amplamente utilizado em sistemas de áudio para remover ruídos de alta frequência, em circuitos de controle para suavizar sinais de entrada e em sistemas de comunicação para limitar a largura de banda do sinal transmitido.
+
+#### Filtro passa-alta
+
+Filtros deste tipo são utilizados em sistemas de áudio para remover ruídos de baixa frequência, em circuitos de controle para detectar mudanças rápidas em sinais de entrada e em sistemas de comunicação para permitir a transmissão de sinais de alta frequência.
+
+#### Filtro passa-faixa
+
+Filtros passa-faixa são utilizados em sistemas de comunicação para selecionar sinais dentro de uma faixa específica de frequências, em sistemas de áudio para isolar determinadas bandas de frequência e em aplicações de radar e sonar para detectar sinais dentro de uma faixa específica.
+
+## Comparação dos resultados
+
+Os filtros diferem principalmente em suas formas de atenuar as frequências de entrada. A frequência de corte do filtro passa-baixa funciona como uma espécie de "limite superior". O de passa-alta, por outro lado, funciona como um "limite inferior". O filtro passa-faixa difere da forma de operação dos dois anteriores ao apresentar uma frequência central em vez de um corte, permitindo a passagem de sinais dentro de uma faixa específica de frequências.
+
+Apesar de compartilharem a mesma frequência característica de $159{,}15\text{ Hz}$ ($\omega = 1000\text{ rad/s}$), a estrutura de polos e zeros explica a diferença de complexidade entre eles. Os filtros $H_1(s)$ e $H_2(s)$ são sistemas de primeira ordem com o mesmo polo real em $-1000\text{ rad/s}$ e excursão total de fase de $90^\circ$, diferenciando-se apenas pela presença do zero na origem em $H_2(s)$, que inverte a região de atenuação. Já $H_3(s)$ é um sistema de segunda ordem que combina esse zero na origem com um par de polos complexos conjugados, o que amplia a variação total de fase para $180^\circ$ e concentra o ganho máximo de $0\text{ dB}$ em torno da frequência central, com atenuação nos dois extremos do espectro.
+
+Na área de áudio, tais distinções permitem um vasto arsenal para o tratamento de sinais, tratando de ruídos independentemente da faixa de frequência em que se encontram, além de permitir a seleção de bandas específicas para análise ou transmissão.
+
+Em sistemas de comunicação, a escolha do filtro adequado é crucial para garantir a integridade do sinal transmitido e recebido, evitando interferências e perdas de informação.
+
+## Referências {.unnumbered}

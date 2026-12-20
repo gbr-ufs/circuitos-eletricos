@@ -1,0 +1,25 @@
+author:
+  - name: Gabriel Santos de Souza
+    affiliation: Universidade Federal de Sergipe
+    orcid: 0009-0005-5662-617X
+bibliography: bibliography.bib
+csl: associacao-brasileira-de-normas-tecnicas.csl
+execute:
+  echo: true
+  freeze: auto
+format:
+  html: default
+  typst:
+    citeproc: true
+    lof: true
+    toc: true
+jupyter: python3
+lang: pt-BR
+manuscript:
+  article: index.qmd
+# Coloca todas as entradas como referência independete de se foram citadas ou não.
+nocite: |
+  @*
+number-sections: true
+project:
+  type: manuscript

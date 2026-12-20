@@ -1,0 +1,10 @@
+[project]
+name = "circuitos-eletricos"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "control>=0.10.2",
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.2",
+    "slycot>=0.7.1",
+]

@@ -1,0 +1,23 @@
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: quarto-dev/quarto-actions/setup@v2.2.0
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          version: 0.14.0
+      - run: uv sync
+      - uses: quarto-dev/quarto-actions/publish@v2.2.0
+        with:
+          target: gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          QUARTO_PYTHON: ${{ github.workspace }}/.venv/bin/python3
