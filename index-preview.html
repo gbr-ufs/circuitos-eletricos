@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+    <meta charset="utf-8">
+    <meta name="generator" content="quarto-1.11.9">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+    <meta name="author" content="Gabriel Santos de Souza">
+
+    <title>Atividade Avaliativa - Circuitos Elétricos I</title>
+    <style>
+      /* Default styles provided by pandoc.
+      ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+      */
+      span.smallcaps{font-variant: small-caps;}
+      div.columns{display: flex; gap: 1.5em;}
+      div.column{flex: auto;}
+      @media screen {
+      div.columns{gap: min(4vw, 1.5em);}
+      div.column{overflow-x: auto;}
+      }
+      div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+      ul.task-list{list-style: none;}
+      ul.task-list li input[type="checkbox"] {
+        width: 0.8em;
+        margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+        vertical-align: middle;
+      }
+      /* CSS for syntax highlighting */
+      html { -webkit-text-size-adjust: 100%; }
+      pre > code.sourceCode { white-space: pre; position: relative; }
+      pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+      pre > code.sourceCode > span:empty { height: 1.2em; }
+      .sourceCode { overflow: visible; }
+      code.sourceCode > span { color: inherit; text-decoration: inherit; }
+      div.sourceCode { margin: 1em 0; }
+      pre.sourceCode { margin: 0; }
+      @media screen {
+      div.sourceCode { overflow: auto; }
+      }
+      @media print {
+      pre > code.sourceCode { white-space: pre-wrap; }
+      pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+      }
+      pre.numberSource code
+        { counter-reset: source-line 0; }
+      pre.numberSource code > span
+        { position: relative; left: -4em; counter-increment: source-line; }
+      pre.numberSource code > span > a:first-child::before
+        { content: counter(source-line);
+          position: relative; left: -1em; text-align: right; vertical-align: baseline;
+          border: none; display: inline-block;
+          -webkit-touch-callout: none; -webkit-user-select: none;
+          -khtml-user-select: none; -moz-user-select: none;
+          -ms-user-select: none; user-select: none;
+          padding: 0 4px; width: 4em;
+        }
+      pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+      div.sourceCode
+        {   }
+      @media screen {
+      pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+      }
+      /* CSS for citations */
+      div.csl-bib-body { }
+      div.csl-entry {
+        clear: both;
+        margin-bottom: 1em;
+      }
+      .hanging-indent div.csl-entry {
+        margin-left:2em;
+        text-indent:-2em;
+      }
+      div.csl-left-margin {
+        min-width:2em;
+        float:left;
+      }
+      div.csl-right-inline {
+        margin-left:2em;
+        padding-left:1em;
+      }
+      div.csl-indent {
+        margin-left: 2em;
+      }    </style>
+
+    <style>
+      body.hypothesis-enabled #quarto-embed-header {
+        padding-right: 36px;
+      }
+
+      #quarto-embed-header {
+        height: 3em;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: solid 1px;
+      }
+
+      #quarto-embed-header h6 {
+        font-size: 1.1em;
+        padding-top: 0.6em;
+        margin-left: 1em;
+        margin-right: 1em;
+        font-weight: 400;
+      }
+
+      #quarto-embed-header a.quarto-back-link,
+      #quarto-embed-header a.quarto-download-embed {
+        font-size: 0.8em;
+        margin-top: 1em;
+        margin-bottom: 1em;
+        margin-left: 1em;
+        margin-right: 1em;
+      }
+
+      .quarto-back-container {
+        padding-left: 0.5em;
+        display: flex;
+      }
+
+      .headroom {
+          will-change: transform;
+          transition: transform 200ms linear;
+      }
+
+      .headroom--pinned {
+          transform: translateY(0%);
+      }
+
+      .headroom--unpinned {
+          transform: translateY(-100%);
+      }      
+    </style>
+
+    <script>
+    window.document.addEventListener("DOMContentLoaded", function () {
+
+      var header = window.document.querySelector("#quarto-embed-header");
+      // Inside the site header, the site navigation offsets the content
+      // and manages headroom
+      const inSiteHeader = header.parentElement.id === "quarto-header";
+      if (!inSiteHeader) {
+        const titleBannerEl = window.document.querySelector("body > #title-block-header");
+        if (titleBannerEl) {
+          titleBannerEl.style.paddingTop = header.clientHeight + "px";
+        }
+        const contentEl = window.document.getElementById('quarto-content');
+        for (const child of contentEl.children) {
+          child.style.paddingTop = header.clientHeight + "px";
+          child.style.marginTop = "1em";
+        }
+      }
+
+      // Use the article root if the `back` call doesn't work. This isn't perfect
+      // but should typically work
+      window.quartoBackToArticle = () => {
+        var currentUrl = window.location.href;
+        window.history.back();
+        setTimeout(() => {
+            // if location was not changed in 100 ms, then there is no history back
+            if(currentUrl === window.location.href){              
+                // redirect to site root
+                window.location.href = "index.html";
+            }
+        }, 100);
+      }
+
+      if (!inSiteHeader) {
+        const headroom = new window.Headroom(header, {
+          tolerance: 5,
+          onPin: function () {
+          },
+          onUnpin: function () {
+          },
+        });
+        headroom.init();
+      }
+    });
+    </script>
+
+    
+<script src="site_libs/manuscript-notebook/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-33c90973e1cb7ab88b854e4454efcc3d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+      <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script> 
+      <meta name="citation_title" content="Atividade Avaliativa - Circuitos Elétricos I">
+<meta name="citation_author" content="Gabriel Santos de Souza">
+<meta name="citation_language" content="pt-BR">
+<meta name="citation_reference" content="citation_title=Filtro passa baixa e passa alta: entenda as diferenças! MakerHero; citation_abstract=Descubra as principais diferenças entre filtro passa baixa e passa alta, e entenda melhor como cada um funciona. Confira aqui!; citation_author=Rosana Guse; citation_publication_date=2025-01-16; citation_cover_date=2025-01-16; citation_year=2025; citation_fulltext_html_url=https://www.makerhero.com/blog/filtro-passa-baixa-passa-alta-diferencas/; citation_language=pt-BR;">
+<meta name="citation_reference" content="citation_title=The python control systems library (python-control); citation_abstract=The Python Control Systems Library (python-control) is an open source set of Python classes and functions that implement common operations for the analysis and design of feedback control systems. In addition to support for standard LTI control systems (including time and frequency response, block diagram algebra, stability and robustness analysis, and control system synthesis), the package provides support for nonlinear input/output systems, including system interconnection, simulation, and describing function analysis. A MATLAB compatibility layer provides an many of the common functions corresponding to commands available in the MATLAB Control Systems Toolbox. The library takes advantage of the Python “scientific stack” of Numpy, Matplotlib, and Jupyter Notebooks and offers easy interoperation with other category-leading software systems in data science, machine learning, and robotics that have largely been built on Python.; citation_author=Sawyer Fuller; citation_author=Ben Greiner; citation_author=Jason Moore; citation_author=Richard Murray; citation_author=René Paassen; citation_author=Rory Yorke; citation_publication_date=2021-12; citation_cover_date=2021-12; citation_year=2021; citation_fulltext_html_url=https://ieeexplore.ieee.org/abstract/document/9683368; citation_doi=10.1109/CDC45484.2021.9683368; citation_issn=2576-2370; citation_firstpage=4875; citation_lastpage=4881;">
+<meta name="citation_reference" content="citation_title=Circuitos elétricos; citation_publication_date=2023-01-12; citation_cover_date=2023-01-12; citation_year=2023; citation_isbn=978-85-430-0478-5; citation_language=pt-BR;">
+<meta name="citation_reference" content="citation_title=Quarto; citation_author=J. J. Allaire; citation_author=Charles Teague; citation_author=Carlos Scheidegger; citation_author=Yihui Xie; citation_author=Christophe Dervieux; citation_author=Gordon Woodhull; citation_publication_date=2026-11; citation_cover_date=2026-11; citation_year=2026; citation_fulltext_html_url=https://github.com/quarto-dev/quarto-cli; citation_doi=10.5281/zenodo.5960048;">
+<meta name="citation_reference" content="citation_title=Matplotlib: A 2D graphics environment; citation_abstract=Matplotlib is a 2D graphics package used for Python for application development, interactive scripting, and publication-quality image generation across user interfaces and operating systems.; citation_author=J. D. Hunter; citation_publication_date=2007; citation_cover_date=2007; citation_year=2007; citation_issue=3; citation_doi=10.1109/MCSE.2007.55; citation_volume=9; citation_firstpage=90; citation_lastpage=95; citation_journal_title=Computing in Science &amp; Engineering; citation_publisher=IEEE COMPUTER SOC;">
+<meta name="citation_reference" content="citation_title=Python language reference; citation_author=Python Software Foundation; citation_publication_date=2026-05-10; citation_cover_date=2026-05-10; citation_year=2026; citation_fulltext_html_url=https://www.python.org;">
+</head>
+
+  <body class="quarto-notebook quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a>
+    <nav id="quarto-embed-header" class="headroom fixed-top bg-primary" aria-labelledby="quarto-embed-title">
+
+      <a href="index.html" onclick="window.quartoBackToArticle(); return false;" class="btn btn-primary quarto-back-link"><i class="bi bi-caret-left"></i> Voltar ao Artigo</a>
+      <h6 id="quarto-embed-title"><i class="bi bi-journal-code"></i> Caderno de Artigo</h6>
+
+            <a href="./index.qmd" class="btn btn-primary quarto-download-embed" download="index.qmd">Baixar código-fonte</a>
+          </nav>
+
+     <header id="title-block-header" class="quarto-title-block default toc-left page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Atividade Avaliativa - Circuitos Elétricos I</h1>
+          </div>
+
+    
+    <div class="quarto-title-meta-container">
+      <div class="quarto-title-meta-column-start">
+            <div class="quarto-title-meta-author">
+          <div class="quarto-title-meta-heading">Autor</div>
+          <div class="quarto-title-meta-heading">Afiliação</div>
+          
+                <div class="quarto-title-meta-contents">
+            <p class="author">Gabriel Santos de Souza <a href="https://orcid.org/0009-0005-5662-617X" class="quarto-title-author-orcid" aria-label="ORCID profile for Gabriel Santos de Souza"> <img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+          </div>
+                <div class="quarto-title-meta-contents">
+                    <p class="affiliation">
+                        Universidade Federal de Sergipe
+                      </p>
+                  </div>
+                    </div>
+        
+        <div class="quarto-title-meta">
+
+                      
+          
+                
+              </div>
+      </div>
+      <div class="quarto-title-meta-column-end quarto-other-formats-target">
+      </div>
+    </div>
+
+
+
+    <div class="quarto-other-links-text-target">
+    </div>  </div>
+</header><div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Índice</h2>
+   
+  <ul>
+  <li><a href="#filtro-passa-baixa" id="toc-filtro-passa-baixa" class="nav-link active" data-scroll-target="#filtro-passa-baixa"><span class="header-section-number">1</span> Filtro passa-baixa</a></li>
+  </ul>
+</nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">      
+
+       <div class="cell-container"><div class="cell-decorator"><pre>In [1]:</pre></div><div id="324564e2" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> control <span class="im">as</span> ct</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.lines <span class="im">import</span> Line2D</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>ct.config.defaults[<span class="st">"freqplot.freq_label"</span>] <span class="op">=</span> <span class="st">"Frequência [</span><span class="sc">{units}</span><span class="st">]"</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
+<div id="347342d7" class="cell markdown">
+<section id="filtro-passa-baixa" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="filtro-passa-baixa"><span class="header-section-number">1</span> Filtro passa-baixa</h2>
+</section>
+</div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [2]:</pre></div><div id="cell-fig-low-pass-filter" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>H_1 <span class="op">=</span> ct.TransferFunction([<span class="dv">1000</span>], [<span class="dv">1</span>, <span class="dv">1000</span>])</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>ct.bode_plot(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    H_1,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    dB<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    Hz<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    initial_phase<span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    magnitude_label<span class="op">=</span><span class="st">"Magnitude [dB]"</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    omega_num<span class="op">=</span><span class="dv">1000</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    phase_label<span class="op">=</span><span class="st">"Fase [graus]"</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    title<span class="op">=</span><span class="st">"Diagrama de Bode de $H_1(s)$"</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="fig-low-pass-filter" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-low-pass-filter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="">
+<a href="index_files/figure-html/fig-low-pass-filter-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1: Diagrama de Bode do filtro passa-baixa"><img src="index_files/figure-html/fig-low-pass-filter-output-1.png" width="662" height="475" class="figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-low-pass-filter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Diagrama de Bode do filtro passa-baixa
+</figcaption>
+</figure>
+</div>
+</div>
+</div></div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [3]:</pre></div><div id="cell-fig-low-pass-filter-poles-zeros" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pz <span class="op">=</span> ct.pole_zero_plot(H_1, title<span class="op">=</span><span class="st">"Mapa de Polos e Zeros de $H_1(s)$"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> pz.axes[<span class="dv">0</span>, <span class="dv">0</span>]</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Real"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Imaginário"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> pz.lines[<span class="dv">0</span>, <span class="dv">0</span>]:</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    line.<span class="bu">set</span>(color<span class="op">=</span><span class="st">"tab:red"</span>, markeredgecolor<span class="op">=</span><span class="st">"tab:red"</span>, markerfacecolor<span class="op">=</span><span class="st">"tab:red"</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> pz.lines[<span class="dv">0</span>, <span class="dv">1</span>]:</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    line.<span class="bu">set</span>(color<span class="op">=</span><span class="st">"tab:blue"</span>, markeredgecolor<span class="op">=</span><span class="st">"tab:blue"</span>, markerfacecolor<span class="op">=</span><span class="st">"none"</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>ax.legend(</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    handles<span class="op">=</span>[</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        Line2D([], [], color<span class="op">=</span><span class="st">"tab:red"</span>, label<span class="op">=</span><span class="st">"Polos"</span>, linestyle<span class="op">=</span><span class="st">""</span>, marker<span class="op">=</span><span class="st">"x"</span>),</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        Line2D(</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>            [],</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>            [],</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">"Zeros"</span>,</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>            linestyle<span class="op">=</span><span class="st">""</span>,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>            marker<span class="op">=</span><span class="st">"o"</span>,</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>            markeredgecolor<span class="op">=</span><span class="st">"tab:blue"</span>,</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>            markerfacecolor<span class="op">=</span><span class="st">"none"</span>,</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="fig-low-pass-filter-poles-zeros" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-low-pass-filter-poles-zeros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="">
+<a href="index_files/figure-html/fig-low-pass-filter-poles-zeros-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;2: Polos e Zeros do filtro passa-baixa"><img src="index_files/figure-html/fig-low-pass-filter-poles-zeros-output-1.png" width="596" height="474" class="figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-low-pass-filter-poles-zeros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: Polos e Zeros do filtro passa-baixa
+</figcaption>
+</figure>
+</div>
+</div>
+</div></div>
+<div id="c6686460" class="cell markdown">
+<p>Num filtro passa-baixa, frequências <em>abaixo</em> da <em>frequência de corte</em> são pouco atenuadas, enquanto aquelas que passam do limite são fortemente atenuadas.</p>
+<p>A resposta em frequência desses tipos de filtros apresenta, graficamente, amplitude constante para frequências baixas e uma queda acentuada para frequências altas.</p>
+<p>Em relação aos polos e zeros, o filtro passa-baixa possui um polo no ponto -1000 e nenhum zero.</p>
+<section id="filtro-passa-alta" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="filtro-passa-alta"><span class="header-section-number">2</span> Filtro passa-alta</h2>
+</section>
+</div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [4]:</pre></div><div id="cell-fig-high-pass-filter" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>H_2 <span class="op">=</span> ct.TransferFunction([<span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">1</span>, <span class="dv">1000</span>])</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>ct.bode_plot(</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    H_2,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    dB<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    Hz<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    initial_phase<span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    magnitude_label<span class="op">=</span><span class="st">"Magnitude [dB]"</span>,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    omega_num<span class="op">=</span><span class="dv">1000</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    phase_label<span class="op">=</span><span class="st">"Fase [graus]"</span>,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    title<span class="op">=</span><span class="st">"Diagrama de Bode de $H_2(s)$"</span>,</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="fig-high-pass-filter" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-high-pass-filter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="">
+<a href="index_files/figure-html/fig-high-pass-filter-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;3: Diagrama de Bode do filtro passa-alta"><img src="index_files/figure-html/fig-high-pass-filter-output-1.png" width="662" height="475" class="figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-high-pass-filter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: Diagrama de Bode do filtro passa-alta
+</figcaption>
+</figure>
+</div>
+</div>
+</div></div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [5]:</pre></div><div id="cell-fig-high-pass-filter-poles-zeros" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pz <span class="op">=</span> ct.pole_zero_plot(H_2, title<span class="op">=</span><span class="st">"Mapa de Polos e Zeros de $H_2(s)$"</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> pz.axes[<span class="dv">0</span>, <span class="dv">0</span>]</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Real"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Imaginário"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> pz.lines[<span class="dv">0</span>, <span class="dv">0</span>]:</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    line.<span class="bu">set</span>(color<span class="op">=</span><span class="st">"tab:red"</span>, markeredgecolor<span class="op">=</span><span class="st">"tab:red"</span>, markerfacecolor<span class="op">=</span><span class="st">"tab:red"</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> pz.lines[<span class="dv">0</span>, <span class="dv">1</span>]:</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    line.<span class="bu">set</span>(color<span class="op">=</span><span class="st">"tab:blue"</span>, markeredgecolor<span class="op">=</span><span class="st">"tab:blue"</span>, markerfacecolor<span class="op">=</span><span class="st">"none"</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>ax.legend(</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    handles<span class="op">=</span>[</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        Line2D([], [], color<span class="op">=</span><span class="st">"tab:red"</span>, label<span class="op">=</span><span class="st">"Polos"</span>, linestyle<span class="op">=</span><span class="st">""</span>, marker<span class="op">=</span><span class="st">"x"</span>),</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>        Line2D(</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>            [],</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>            [],</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">"Zeros"</span>,</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>            linestyle<span class="op">=</span><span class="st">""</span>,</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>            marker<span class="op">=</span><span class="st">"o"</span>,</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>            markeredgecolor<span class="op">=</span><span class="st">"tab:blue"</span>,</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>            markerfacecolor<span class="op">=</span><span class="st">"none"</span>,</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="fig-high-pass-filter-poles-zeros" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-high-pass-filter-poles-zeros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="">
+<a href="index_files/figure-html/fig-high-pass-filter-poles-zeros-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;4: Polos e Zeros do filtro passa-alta"><img src="index_files/figure-html/fig-high-pass-filter-poles-zeros-output-1.png" width="596" height="474" class="figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-high-pass-filter-poles-zeros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4: Polos e Zeros do filtro passa-alta
+</figcaption>
+</figure>
+</div>
+</div>
+</div></div>
+<div id="eca1d0db" class="cell markdown">
+<p>Num filtro passa-alta, frequências <em>abaixo</em> da <em>frequência de corte</em> são fortemente atenuadas, enquanto aquelas que passam do limite são pouco atenuadas.</p>
+<p>A resposta em frequência desses tipos de filtros apresenta, graficamente, amplitude constante para frequências altas e uma queda acentuada para frequências baixas.</p>
+<p>Como no filtro passa-baixa, o filtro passa-alta possui um polo no ponto -1000. Todavia, possui um zero na origem.</p>
+<section id="filtro-passa-faixa" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="filtro-passa-faixa"><span class="header-section-number">3</span> Filtro passa-faixa</h2>
+</section>
+</div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [6]:</pre></div><div id="cell-fig-band-pass-filter" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>H_3 <span class="op">=</span> ct.TransferFunction([<span class="dv">1000</span>, <span class="dv">0</span>], [<span class="dv">1</span>, <span class="dv">1000</span>, <span class="dv">1000000</span>])</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>ct.bode_plot(</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    H_3,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    dB<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    Hz<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    initial_phase<span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    magnitude_label<span class="op">=</span><span class="st">"Magnitude [dB]"</span>,</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    omega_num<span class="op">=</span><span class="dv">1000</span>,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    phase_label<span class="op">=</span><span class="st">"Fase [graus]"</span>,</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    title<span class="op">=</span><span class="st">"Diagrama de Bode de $H_3(s)$"</span>,</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="fig-band-pass-filter" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-band-pass-filter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="">
+<a href="index_files/figure-html/fig-band-pass-filter-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;5: Diagrama de Bode do filtro passa-faixa"><img src="index_files/figure-html/fig-band-pass-filter-output-1.png" width="662" height="475" class="figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-band-pass-filter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5: Diagrama de Bode do filtro passa-faixa
+</figcaption>
+</figure>
+</div>
+</div>
+</div></div>
+<div class="cell-container"><div class="cell-decorator"><pre>In [7]:</pre></div><div id="cell-fig-band-pass-filter-poles-zeros" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>pz <span class="op">=</span> ct.pole_zero_plot(H_3, title<span class="op">=</span><span class="st">"Mapa de Polos e Zeros de $H_3(s)$"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> pz.axes[<span class="dv">0</span>, <span class="dv">0</span>]</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Real"</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Imaginário"</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> pz.lines[<span class="dv">0</span>, <span class="dv">0</span>]:</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    line.<span class="bu">set</span>(color<span class="op">=</span><span class="st">"tab:red"</span>, markeredgecolor<span class="op">=</span><span class="st">"tab:red"</span>, markerfacecolor<span class="op">=</span><span class="st">"tab:red"</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> pz.lines[<span class="dv">0</span>, <span class="dv">1</span>]:</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    line.<span class="bu">set</span>(color<span class="op">=</span><span class="st">"tab:blue"</span>, markeredgecolor<span class="op">=</span><span class="st">"tab:blue"</span>, markerfacecolor<span class="op">=</span><span class="st">"none"</span>)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>ax.legend(</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    handles<span class="op">=</span>[</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>        Line2D([], [], color<span class="op">=</span><span class="st">"tab:red"</span>, label<span class="op">=</span><span class="st">"Polos"</span>, linestyle<span class="op">=</span><span class="st">""</span>, marker<span class="op">=</span><span class="st">"x"</span>),</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>        Line2D(</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>            [],</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>            [],</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="st">"Zeros"</span>,</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>            linestyle<span class="op">=</span><span class="st">""</span>,</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>            marker<span class="op">=</span><span class="st">"o"</span>,</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>            markeredgecolor<span class="op">=</span><span class="st">"tab:blue"</span>,</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>            markerfacecolor<span class="op">=</span><span class="st">"none"</span>,</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="fig-band-pass-filter-poles-zeros" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-band-pass-filter-poles-zeros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="">
+<a href="index_files/figure-html/fig-band-pass-filter-poles-zeros-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;6: Polos e Zeros do filtro passa-faixa"><img src="index_files/figure-html/fig-band-pass-filter-poles-zeros-output-1.png" width="596" height="474" class="figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-band-pass-filter-poles-zeros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6: Polos e Zeros do filtro passa-faixa
+</figcaption>
+</figure>
+</div>
+</div>
+</div></div>
+<div id="2d9aab17" class="cell markdown">
+<p>Num filtro passa-faixa, frequências <em>abaixo</em> da <em>frequência de corte inferior</em> e <em>acima</em> da <em>frequência de corte superior</em> são fortemente atenuadas, enquanto aquelas que estão entre os limites são pouco atenuadas.</p>
+<p>A resposta em frequência desses tipos de filtros apresenta, graficamente, ganho máximo em torno da <em>frequência central</em> e uma queda acentuada para frequências baixas e altas.</p>
+<p>Por sua vez, o filtro passa-faixa possui dois polos complexos conjugados, <span class="math inline">\(-500 \pm j\,866{,}03\)</span>, além de um zero na origem.</p>
+<section id="análise-dos-resultados" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="análise-dos-resultados"><span class="header-section-number">4</span> Análise dos resultados</h2>
+<section id="comportamento-em-relação-às-frequências-de-entrada" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="comportamento-em-relação-às-frequências-de-entrada"><span class="header-section-number">4.1</span> Comportamento em relação às frequências de entrada</h3>
+<section id="filtro-passa-baixa-1" class="level4" data-number="4.1.1">
+<h4 data-number="4.1.1" class="anchored" data-anchor-id="filtro-passa-baixa-1"><span class="header-section-number">4.1.1</span> Filtro passa-baixa</h4>
+<p>O filtro passa-baixa <span class="math inline">\(H_1(s)\)</span> deixa passar sinais de baixa frequência praticamente sem atenuação (ganho próximo de <span class="math inline">\(0\text{ dB}\)</span> e fase próxima de <span class="math inline">\(0^\circ\)</span>). Ao atingir a frequência de corte (<span class="math inline">\(159{,}15\text{ Hz}\)</span>), a magnitude cai para cerca de <span class="math inline">\(-3\text{ dB}\)</span> e a fase passa por <span class="math inline">\(-45^\circ\)</span>. Acima desse ponto, o sinal passa a ser atenuado à taxa de <span class="math inline">\(-20\text{ dB/década}\)</span>, enquanto a fase tende a <span class="math inline">\(-90^\circ\)</span>.</p>
+</section>
+<section id="filtro-passa-alta-1" class="level4" data-number="4.1.2">
+<h4 data-number="4.1.2" class="anchored" data-anchor-id="filtro-passa-alta-1"><span class="header-section-number">4.1.2</span> Filtro passa-alta</h4>
+<p>O filtro passa-alta <span class="math inline">\(H_2(s)\)</span> apresenta o comportamento complementar: atenua fortemente as baixas frequências (com inclinação de <span class="math inline">\(+20\text{ dB/década}\)</span> na subida e fase próxima de <span class="math inline">\(+90^\circ\)</span>). Na frequência de corte (<span class="math inline">\(159{,}15\text{ Hz}\)</span>), a magnitude atinge <span class="math inline">\(-3\text{ dB}\)</span> e a fase é de <span class="math inline">\(+45^\circ\)</span>. Para frequências maiores, o ganho estabiliza em <span class="math inline">\(0\text{ dB}\)</span> e a fase tende a <span class="math inline">\(0^\circ\)</span>.</p>
+</section>
+<section id="filtro-passa-faixa-1" class="level4" data-number="4.1.3">
+<h4 data-number="4.1.3" class="anchored" data-anchor-id="filtro-passa-faixa-1"><span class="header-section-number">4.1.3</span> Filtro passa-faixa</h4>
+<p>O filtro passa-faixa <span class="math inline">\(H_3(s)\)</span> atenua tanto as baixas frequências (rampa de <span class="math inline">\(+20\text{ dB/década}\)</span>, com fase próxima de <span class="math inline">\(+90^\circ\)</span>) quanto as altas frequências (queda de <span class="math inline">\(-20\text{ dB/década}\)</span>, com fase tendendo a <span class="math inline">\(-90^\circ\)</span>). A magnitude atinge um pico de <span class="math inline">\(0\text{ dB}\)</span> na frequência central de <span class="math inline">\(159{,}15\text{ Hz}\)</span>, ponto em que a fase cruza <span class="math inline">\(0^\circ\)</span>, mantendo ganho acima de <span class="math inline">\(-3\text{ dB}\)</span> na banda de passagem entre aproximadamente <span class="math inline">\(98{,}36\text{ Hz}\)</span> e <span class="math inline">\(257{,}52\text{ Hz}\)</span>.</p>
+</section>
+</section>
+<section id="frequência-de-corte" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="frequência-de-corte"><span class="header-section-number">4.2</span> Frequência de Corte</h3>
+<p>A frequência angular de corte <span class="math inline">\(\omega_c\)</span> corresponde ao ponto em que o ganho cai <span class="math inline">\(3\text{ dB}\)</span> em relação à banda passante (<span class="math inline">\(|H(j\omega_c)| = 1/\sqrt{2}\)</span>), convertida para hertz por</p>
+<p><span class="math display">\[
+f_c = \frac{\omega_c}{2\pi}
+\]</span></p>
+<section id="filtro-passa-baixa-2" class="level4" data-number="4.2.1">
+<h4 data-number="4.2.1" class="anchored" data-anchor-id="filtro-passa-baixa-2"><span class="header-section-number">4.2.1</span> Filtro passa-baixa</h4>
+<p>Em <span class="math inline">\(H_1(s) = \frac{1000}{s + 1000}\)</span>, o polo define <span class="math inline">\(\omega_c = 1000\text{ rad/s}\)</span>, resultando em</p>
+<p><span class="math display">\[
+f_c = \frac{1000}{2\pi} \approx 159{,}15\text{ Hz}
+\]</span></p>
+<p>Sinais abaixo desse valor passam com baixa atenuação, enquanto frequências acima são progressivamente atenuadas.</p>
+</section>
+<section id="filtro-passa-alta-2" class="level4" data-number="4.2.2">
+<h4 data-number="4.2.2" class="anchored" data-anchor-id="filtro-passa-alta-2"><span class="header-section-number">4.2.2</span> Filtro passa-alta</h4>
+<p>Em <span class="math inline">\(H_2(s) = \frac{s}{s + 1000}\)</span>, o denominador é o mesmo de <span class="math inline">\(H_1(s)\)</span>, logo <span class="math inline">\(\omega_c = 1000\text{ rad/s}\)</span> e a frequência de corte também é <span class="math inline">\(f_c \approx 159{,}15\text{ Hz}\)</span>. Neste caso, sinais acima desse valor passam com pouca atenuação, enquanto frequências inferiores são atenuadas.</p>
+</section>
+</section>
+<section id="frequência-central" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="frequência-central"><span class="header-section-number">4.3</span> Frequência Central</h3>
+<section id="filtro-passa-faixa-2" class="level4" data-number="4.3.1">
+<h4 data-number="4.3.1" class="anchored" data-anchor-id="filtro-passa-faixa-2"><span class="header-section-number">4.3.1</span> Filtro passa-faixa</h4>
+<p>Comparando <span class="math inline">\(H_3(s) = \frac{1000s}{s^2 + 1000s + 10^6}\)</span> com a forma padrão de um passa-faixa de segunda ordem <span class="math inline">\(\frac{Bs}{s^2 + Bs + \omega_0^2}\)</span>, identifica-se <span class="math inline">\(\omega_0^2 = 10^6\)</span>, logo <span class="math inline">\(\omega_0 = 1000\text{ rad/s}\)</span> (com largura de banda <span class="math inline">\(B = 1000\text{ rad/s}\)</span> e fator de qualidade <span class="math inline">\(Q = \omega_0/B = 1\)</span>). Assim, a frequência central é</p>
+<p><span class="math display">\[
+f_0 = \frac{\omega_0}{2\pi} = \frac{1000}{2\pi} \approx 159{,}15\text{ Hz}
+\]</span></p>
+<p>Em torno desse valor o filtro apresenta ganho máximo (<span class="math inline">\(0\text{ dB}\)</span>), atenuando sinais cujas frequências se afastam de <span class="math inline">\(f_0\)</span> para baixo ou para cima.</p>
+</section>
+</section>
+<section id="relação-entre-localização-dos-polos-e-zeros-e-o-comportamento-do-filtro" class="level3" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="relação-entre-localização-dos-polos-e-zeros-e-o-comportamento-do-filtro"><span class="header-section-number">4.4</span> Relação entre localização dos polos e zeros e o comportamento do filtro</h3>
+<p>A posição dos polos e zeros no plano <span class="math inline">\(s\)</span> determina diretamente o formato das curvas de magnitude e fase no diagrama de Bode.</p>
+<p>Nos filtros <span class="math inline">\(H_2(s)\)</span> e <span class="math inline">\(H_3(s)\)</span>, o <strong>zero na origem</strong> (<span class="math inline">\(s = 0\)</span>) faz com que o ganho em corrente contínua (<span class="math inline">\(\omega = 0\)</span>) seja nulo (<span class="math inline">\(-\infty\text{ dB}\)</span>), o que explica a atenuação nas baixas frequências com inclinação de <span class="math inline">\(+20\text{ dB/década}\)</span> e fase inicial de <span class="math inline">\(+90^\circ\)</span>. Como <span class="math inline">\(H_1(s)\)</span> não possui zero finito, seu ganho parte de <span class="math inline">\(0\text{ dB}\)</span> e sua fase parte de <span class="math inline">\(0^\circ\)</span>.</p>
+<p>O <strong>polo real em <span class="math inline">\(s = -1000\text{ rad/s}\)</span></strong>, presente em <span class="math inline">\(H_1(s)\)</span> e <span class="math inline">\(H_2(s)\)</span>, estabelece a frequência de corte <span class="math inline">\(\omega_c = |-1000| = 1000\text{ rad/s}\)</span> (<span class="math inline">\(159{,}15\text{ Hz}\)</span>). Acima dessa frequência, o polo introduz uma contribuição de <span class="math inline">\(-20\text{ dB/década}\)</span> e um atraso de fase de <span class="math inline">\(-90^\circ\)</span>: em <span class="math inline">\(H_1(s)\)</span> isso provoca a queda da magnitude nas altas frequências. Em <span class="math inline">\(H_2(s)\)</span>, esse decréscimo cancela a rampa de <span class="math inline">\(+20\text{ dB/década}\)</span> do zero na origem, estabilizando o ganho em <span class="math inline">\(0\text{ dB}\)</span> e levando a fase de volta a <span class="math inline">\(0^\circ\)</span>.</p>
+<p>Já em <span class="math inline">\(H_3(s)\)</span>, o <strong>par de polos complexos conjugados em <span class="math inline">\(s = -500 \pm j\,866{,}03\text{ rad/s}\)</span></strong> tem módulo <span class="math inline">\(|s| = \sqrt{(-500)^2 + 866{,}03^2} = 1000\text{ rad/s}\)</span>, fixando a frequência central <span class="math inline">\(f_0 \approx 159{,}15\text{ Hz}\)</span>. Acima de <span class="math inline">\(\omega_0\)</span>, os dois polos contribuem com <span class="math inline">\(-40\text{ dB/década}\)</span> e <span class="math inline">\(-180^\circ\)</span> de fase. Somados ao zero na origem (<span class="math inline">\(+20\text{ dB/década}\)</span> e <span class="math inline">\(+90^\circ\)</span>), produzem a queda final de <span class="math inline">\(-20\text{ dB/década}\)</span> e a fase tendendo a <span class="math inline">\(-90^\circ\)</span>. Por fim, todos os polos dos três filtros estão no semiplano esquerdo (<span class="math inline">\(\text{Re}(s) &lt; 0\)</span>), o que garante que os sistemas são estáveis, e quanto menor a parte real em relação à imaginária (polos mais próximos do eixo <span class="math inline">\(j\omega\)</span>), mais estreita e seletiva se torna a resposta em torno de <span class="math inline">\(\omega_0\)</span>.</p>
+</section>
+<section id="aplicações" class="level3" data-number="4.5">
+<h3 data-number="4.5" class="anchored" data-anchor-id="aplicações"><span class="header-section-number">4.5</span> Aplicações</h3>
+<section id="filtro-passa-baixa-3" class="level4" data-number="4.5.1">
+<h4 data-number="4.5.1" class="anchored" data-anchor-id="filtro-passa-baixa-3"><span class="header-section-number">4.5.1</span> Filtro passa-baixa</h4>
+<p>O filtro passa-baixa é amplamente utilizado em sistemas de áudio para remover ruídos de alta frequência, em circuitos de controle para suavizar sinais de entrada e em sistemas de comunicação para limitar a largura de banda do sinal transmitido.</p>
+</section>
+<section id="filtro-passa-alta-3" class="level4" data-number="4.5.2">
+<h4 data-number="4.5.2" class="anchored" data-anchor-id="filtro-passa-alta-3"><span class="header-section-number">4.5.2</span> Filtro passa-alta</h4>
+<p>Filtros deste tipo são utilizados em sistemas de áudio para remover ruídos de baixa frequência, em circuitos de controle para detectar mudanças rápidas em sinais de entrada e em sistemas de comunicação para permitir a transmissão de sinais de alta frequência.</p>
+</section>
+<section id="filtro-passa-faixa-3" class="level4" data-number="4.5.3">
+<h4 data-number="4.5.3" class="anchored" data-anchor-id="filtro-passa-faixa-3"><span class="header-section-number">4.5.3</span> Filtro passa-faixa</h4>
+<p>Filtros passa-faixa são utilizados em sistemas de comunicação para selecionar sinais dentro de uma faixa específica de frequências, em sistemas de áudio para isolar determinadas bandas de frequência e em aplicações de radar e sonar para detectar sinais dentro de uma faixa específica.</p>
+</section>
+</section>
+</section>
+<section id="comparação-dos-resultados" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="comparação-dos-resultados"><span class="header-section-number">5</span> Comparação dos resultados</h2>
+<p>Os filtros diferem principalmente em suas formas de atenuar as frequências de entrada. A frequência de corte do filtro passa-baixa funciona como uma espécie de “limite superior”. O de passa-alta, por outro lado, funciona como um “limite inferior”. O filtro passa-faixa difere da forma de operação dos dois anteriores ao apresentar uma frequência central em vez de um corte, permitindo a passagem de sinais dentro de uma faixa específica de frequências.</p>
+<p>Apesar de compartilharem a mesma frequência característica de <span class="math inline">\(159{,}15\text{ Hz}\)</span> (<span class="math inline">\(\omega = 1000\text{ rad/s}\)</span>), a estrutura de polos e zeros explica a diferença de complexidade entre eles. Os filtros <span class="math inline">\(H_1(s)\)</span> e <span class="math inline">\(H_2(s)\)</span> são sistemas de primeira ordem com o mesmo polo real em <span class="math inline">\(-1000\text{ rad/s}\)</span> e excursão total de fase de <span class="math inline">\(90^\circ\)</span>, diferenciando-se apenas pela presença do zero na origem em <span class="math inline">\(H_2(s)\)</span>, que inverte a região de atenuação. Já <span class="math inline">\(H_3(s)\)</span> é um sistema de segunda ordem que combina esse zero na origem com um par de polos complexos conjugados, o que amplia a variação total de fase para <span class="math inline">\(180^\circ\)</span> e concentra o ganho máximo de <span class="math inline">\(0\text{ dB}\)</span> em torno da frequência central, com atenuação nos dois extremos do espectro.</p>
+<p>Na área de áudio, tais distinções permitem um vasto arsenal para o tratamento de sinais, tratando de ruídos independentemente da faixa de frequência em que se encontram, além de permitir a seleção de bandas específicas para análise ou transmissão.</p>
+<p>Em sistemas de comunicação, a escolha do filtro adequado é crucial para garantir a integridade do sinal transmitido e recebido, evitando interferências e perdas de informação.</p>
+</section>
+<section id="referências" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="referências">Referências</h2>
+</section>
+</div>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="1" role="list">
+<div id="ref-allaire_quarto_2026" class="csl-entry" role="listitem">
+ALLAIRE, J. J. <em>et al.</em> <strong>Quarto</strong>. nov. 2026. Disponível em: &lt;<a href="https://github.com/quarto-dev/quarto-cli">https://github.com/quarto-dev/quarto-cli</a>&gt;
+</div>
+<div id="ref-noauthor_circuitos_2023" class="csl-entry" role="listitem">
+<strong>Circuitos elétricos</strong>. [<em>S. l.</em>]: Pearson Education, 2023.
+</div>
+<div id="ref-fuller_python_2021" class="csl-entry" role="listitem">
+FULLER, Sawyer <em>et al.</em> The Python Control Systems Library (python-control). <em>In</em>. 2021 60TH <span>IEEE</span> CONFERENCE ON DECISION AND CONTROL (<span>CDC</span>). <strong>Anais</strong>... dez. 2021. Disponível em: &lt;<a href="https://ieeexplore.ieee.org/abstract/document/9683368">https://ieeexplore.ieee.org/abstract/document/9683368</a>&gt;. Acesso em: 20 dez. 2026
+</div>
+<div id="ref-guse_filtro_2025" class="csl-entry" role="listitem">
+GUSE, Rosana. <strong>Filtro passa baixa e passa alta: entenda as diferenças! <span>MakerHero</span></strong>. Disponível em: &lt;<a href="https://www.makerhero.com/blog/filtro-passa-baixa-passa-alta-diferencas/">https://www.makerhero.com/blog/filtro-passa-baixa-passa-alta-diferencas/</a>&gt;. Acesso em: 20 dez. 2026
+</div>
+<div id="ref-hunter_matplotlib_2007" class="csl-entry" role="listitem">
+HUNTER, J. D. <a href="https://doi.org/10.1109/MCSE.2007.55">Matplotlib: A 2D graphics environment</a>. <strong>Computing in Science &amp; Engineering</strong>, v. 9, n. 3, p. 90–95, 2007.
+</div>
+<div id="ref-python_software_foundation_python_2026" class="csl-entry" role="listitem">
+PYTHON SOFTWARE FOUNDATION. <strong>Python Language Reference</strong>. 10 maio 2026. Disponível em: &lt;<a href="https://www.python.org">https://www.python.org</a>&gt;
+</div>
+</div>
+     </main>
+<!-- /main column -->  <script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>  </div> <!-- /content -->  <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script> 
+  
+</body></html>
